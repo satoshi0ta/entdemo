@@ -83,6 +83,10 @@ docker-compose exec postgres psql -U postgres -d demo
 docker-compose down -v
 ```
 
+## Entについて
+
+Entのディレクトリ構成と生成されるファイルについては、[ENT_STRUCTURE.md](./ENT_STRUCTURE.md)を参照してください。
+
 ## トラブルシューティング
 
 ### ポート競合
