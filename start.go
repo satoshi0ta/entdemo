@@ -17,10 +17,9 @@ func main() {
 		log.Fatalf("failed opening connection to postgres: %v", err)
 	}
 	defer client.Close()
-	// Run the auto migration tool.
-	if err := client.Schema.Create(context.Background()); err != nil {
-		log.Fatalf("failed creating schema resources: %v", err)
-	}
+	// バージョン管理されたマイグレーションを使用するため、自動マイグレーションは無効化
+	// マイグレーションは以下のコマンドで適用してください：
+	// atlas migrate apply --dir "file://ent/migrate/migrations" --url "postgres://postgres:password@localhost:5432/demo?search_path=public&sslmode=disable"
 
 	// Create a user
 	_, err = CreateUser(context.Background(), client)
