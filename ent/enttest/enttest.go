@@ -3,14 +3,11 @@
 package enttest
 
 import (
-	"context"
-
 	"github.com/satoshi0ta/entdemo/ent"
 	// required by schema hooks.
 	_ "github.com/satoshi0ta/entdemo/ent/runtime"
 
 	"entgo.io/ent/dialect/sql/schema"
-	"github.com/satoshi0ta/entdemo/ent/migrate"
 )
 
 type (
@@ -72,13 +69,6 @@ func NewClient(t TestingT, opts ...Option) *ent.Client {
 	return c
 }
 func migrateSchema(t TestingT, c *ent.Client, o *options) {
-	tables, err := schema.CopyTables(migrate.Tables)
-	if err != nil {
-		t.Error(err)
-		t.FailNow()
-	}
-	if err := migrate.Create(context.Background(), c.Schema, tables, o.migrateOpts...); err != nil {
-		t.Error(err)
-		t.FailNow()
-	}
+	// Skip automatic migration for external migration management
+	// Tables are managed by Atlas migrations in migrations/ directory
 }
